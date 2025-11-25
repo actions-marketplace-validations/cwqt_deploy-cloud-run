@@ -1,0 +1,122 @@
+name: "GCP Cloud Build"
+description: "Builds a docker image using Google Cloud Build and pushes it to Google Container Registry."
+author: "Alexander Praschek <alexander.praschek@flowsquad.io>"
+inputs:
+  gcp-project-id:
+    required: true
+    description: >-
+      The GCP Project ID to use.
+  gcp-service-account-key:
+    required: true
+    description: >-
+      Base64-encoded key file to use to authenticate against Google Cloud Services.
+  gcp-cloud-storage-bucket:
+    required: false
+    description: >-
+      Google Cloud Storage Bucket used to temporarily store build input files.
+      If not specified, the default value is ${gcp-project-id}_cloudbuild.
+  gcp-cloud-build-machine-type:
+    required: false
+    description: >-
+      The machine type to use for the build
+  gcp-cloud-run-service-name:
+    required: true
+    description: >-
+      The Google Cloud Run container name
+  gcp-cloud-run-resources-cpu-mem:
+    required: false
+    description: >-
+      The resources that will be used for the Cloud Run container, e.g. "4,2Gi", default "1,512Mi"
+  gcp-cloud-run-scaling-min-max:
+    required: false
+    description: >-
+      The Google Cloud Run container min instances & max instances, e.g. 0,1
+  gcp-cloud-run-port:
+    required: true
+    description: >-
+      The port of the container listening for traffic that should be exposed to :443 / :8080
+  gcp-cloud-run-max-concurrency:
+    required: false
+    description: >-
+      The maximum concurrent requests that can be handled by each instance before scaling
+  gcp-cloud-run-cpu-idle:
+    required: false
+    description: >-
+      If the container should scale down to zero if there's no traffic
+  gcp-secrets-manager-secret-id:
+    required: false
+    description: >-
+      The Google Cloud Secrets Manager secret to be referenced
+  gcp-secrets-manager-secret-env-key:
+    required: false
+    description: >-
+      process.env[gcp-secrets-manager-secret-env-key] = gcp-secrets-manager-secret-id
+  gcp-cloud-run-region:
+    required: false
+    description: >-
+      The Google Cloud Run region to use (e.g. europe-west2).
+      Defaults to europe-west2
+  gcp-artifact-registry-repository:
+    required: true
+    description: >-
+      The Google Artifact Registry repository name
+  gcp-artifact-registry-region:
+    required: false
+    description: >-
+      The Google Container Registry region to use (e.g. europe-west2).
+      Defaults to europe-west2
+  gcp-vpc-connector-name:
+    required: false
+    description: >-
+      The VPC connector name to the projects VPC network
+  image-name:
+    required: true
+    description: >-
+      The name of the built image.
+  image-path:
+    required: false
+    description: >-
+      The path to the Dockerfile, e.g. ./customDockerfile
+  image-sources:
+    required: true
+    description: >-
+      A comma-separated list of files and folders to use as build source. Patterns such as * and ** are supported.
+      Paths are relative to the repository root. All matched files and folders are copied to a common directory before
+      being passed to Cloud Build.
+  image-tag-format:
+    required: false
+    description: >-
+      The format to tag the built image with, if the build was caused by a commit. Builds caused by a tag are always
+      labelled with that tag. The format string can contain the following list of parameters. All other parts of the
+      string are treated as constants. Make sure you only use characters allowed in a docker tag.
+      Defaults to "$BRANCH-$SHA-$YYYY.$MM.$DD-$HH.$mm.$SS", for example "main-4e83ab-2021.04.22-09.08.12".
+      Time is based on the server timezone.
+      $BRANCH     The branch name, normalized.
+      $SHA        The 7-digit SHA of the commit
+      $YYYY       The year in 4-digit format
+      $MM         The month in 2-digit format
+      $DD         The day in 2-digit format
+      $HH         The hour in 2-digit format (24h)
+      $mm         The minute in 2-digit-format
+      $SS         The second in 2-digit-format
+  image-tag-latest:
+    required: false
+    description: >-
+      Whether the built image will be appended with latest. Defaults to false.
+  image-tag-additional-tags:
+    required: false
+    description: >-
+      A comma-separated list of additional tags to use for the built image. Defaults to false.
+outputs:
+  full-image-name:
+    description: >-
+      Contains the full image name with host, project ID and image name without tags.
+  image-tags:
+    description: >-
+      Contains a comma-separated list of tags for the built image.
+  cloud-run-uri:
+    description: >-
+      The URI of the deployed Cloud Run container
+runs:
+  using: "node20"
+  main: "dist/index.js"

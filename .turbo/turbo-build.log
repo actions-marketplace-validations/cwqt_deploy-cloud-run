@@ -1,0 +1,12 @@
+src/steps/2-deploy.ts(21,35): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(24,20): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(25,15): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(30,18): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(31,15): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(32,20): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(38,35): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(42,20): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(43,15): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(47,18): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(48,15): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
+src/steps/2-deploy.ts(49,20): error TS18047: 'input.gcp.cloudRun' is possibly 'null'.
